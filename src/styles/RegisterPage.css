@@ -1,0 +1,119 @@
+/* =========================================
+   RegisterPage.css
+   Screen 3: Create your PopX account
+   ========================================= */
+
+.register-page {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 24px 48px;
+  height: 100%;
+  background-color: #fff;
+}
+
+.register-header {
+  margin-bottom: 28px;
+}
+
+.register-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--color-text-dark);
+  line-height: 1.25;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* "Are you an Agency?" radio group */
+.agency-group {
+  margin-top: 4px;
+  margin-bottom: 24px;
+}
+
+.agency-group p {
+  font-size: 13px;
+  color: var(--color-text-dark);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+/* Row of radio options */
+.radio-options {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+/* Custom styled radio button */
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-text-body);
+  cursor: pointer;
+}
+
+.custom-radio {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+  background-color: #fff;
+}
+
+.custom-radio.selected {
+  border-color: var(--color-primary);
+}
+
+.radio-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  display: block;
+}
+
+.register-form .btn {
+  margin-top: auto;
+  background-color: #6C25FF;
+  color: #fff;
+  cursor: pointer;
+}
+
+.field-error {
+  display: block;
+  font-size: 11px;
+  color: #e53935;
+  margin-top: 4px;
+  padding-left: 2px;
+}
+
+.password-group {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #888;
+  display: flex;
+  align-items: center;
+}
+
+.password-toggle svg {
+  width: 18px;
+  height: 18px;
+}

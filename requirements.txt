@@ -1,0 +1,95 @@
+# ============================================================
+# PopX React App — Requirements & Setup Guide
+# ============================================================
+# This file documents all dependencies and how to run the project.
+# (React uses package.json for actual installs — this file is your reference.)
+# ============================================================
+
+# ── SYSTEM REQUIREMENTS ──────────────────────────────────────
+Node.js          >= 16.0.0     # JavaScript runtime (download: https://nodejs.org)
+npm              >= 8.0.0      # Node Package Manager (comes with Node.js)
+Git              >= 2.0.0      # Version control (download: https://git-scm.com)
+
+# ── NPM DEPENDENCIES (listed in package.json) ────────────────
+react                  ^18.2.0    # Core React library
+react-dom              ^18.2.0    # React renderer for the browser
+react-router-dom       ^6.22.0    # Client-side routing (navigate between screens)
+react-scripts          5.0.1      # Create React App build tooling (webpack, babel, etc.)
+
+# ── HOW TO INSTALL & RUN ─────────────────────────────────────
+
+Step 1 — Install dependencies:
+  $ npm install
+
+Step 2 — Start development server:
+  $ npm start
+  # Opens http://localhost:3000 in your browser automatically
+
+Step 3 — Build for production:
+  $ npm run build
+  # Creates an optimized /build folder ready for deployment
+
+# ── DEPLOY ON VERCEL ─────────────────────────────────────────
+Option A (Recommended — via GitHub):
+  1. Push code to a public GitHub repo (see Git section below)
+  2. Go to https://vercel.com → "New Project"
+  3. Import your GitHub repo
+  4. Framework: Create React App (auto-detected)
+  5. Click "Deploy" — done! Vercel gives you a live URL.
+
+Option B (via Vercel CLI):
+  $ npm install -g vercel
+  $ vercel
+  # Follow prompts — auto-detects CRA settings
+
+# ── DEPLOY ON NETLIFY ────────────────────────────────────────
+Option A (via drag-and-drop):
+  1. Run: npm run build
+  2. Go to https://netlify.com → "Sites" → Drag the /build folder
+
+Option B (via GitHub):
+  1. Push to GitHub
+  2. Netlify → "Add new site" → "Import from Git"
+  3. Build command: npm run build
+  4. Publish directory: build
+  5. Click Deploy
+
+# ── GIT SETUP & GITHUB PUSH ──────────────────────────────────
+# Run these commands from your project root folder:
+
+  $ git init                          # Initialize git repo
+  $ git add .                         # Stage all files
+  $ git commit -m "Initial commit: PopX App"   # First commit
+  $ git branch -M main                # Rename branch to main
+  $ git remote add origin https://github.com/YOUR_USERNAME/popx-app.git
+  $ git push -u origin main           # Push to GitHub
+
+# ── PROJECT FOLDER STRUCTURE ─────────────────────────────────
+popx-app/
+├── public/
+│   └── index.html          # HTML shell — React mounts here
+├── src/
+│   ├── pages/
+│   │   ├── WelcomePage.jsx     # Screen 1: Landing page
+│   │   ├── LoginPage.jsx       # Screen 2: Sign in
+│   │   ├── RegisterPage.jsx    # Screen 3: Create account
+│   │   └── AccountPage.jsx     # Screen 4: Account settings
+│   ├── styles/
+│   │   ├── global.css          # Mobile frame + shared tokens + buttons + inputs
+│   │   ├── WelcomePage.css
+│   │   ├── LoginPage.css
+│   │   ├── RegisterPage.css
+│   │   └── AccountPage.css
+│   ├── App.js              # Router setup — connects all screens
+│   └── index.js            # React entry point
+├── package.json            # Project config + npm dependencies
+└── requirements.txt        # THIS FILE — setup guide
+
+# ── ROUTES ───────────────────────────────────────────────────
+/              →  WelcomePage   (Landing)
+/login         →  LoginPage     (Sign In)
+/register      →  RegisterPage  (Create Account)
+/account       →  AccountPage   (Settings)
+
+# ── BROWSER SUPPORT ──────────────────────────────────────────
+Chrome 90+, Firefox 88+, Safari 14+, Edge 90+

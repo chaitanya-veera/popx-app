@@ -1,0 +1,169 @@
+/* =========================================
+   GLOBAL CSS — PopX App
+   =========================================
+   KEY IDEA: We simulate a mobile phone (375px)
+   centered on the desktop screen using a wrapper.
+   Every page/component renders inside this frame.
+   ========================================= */
+
+/* --- 1. CSS Reset & Base Styles --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  background-color: #ffffff; /* Page background behind the phone frame */
+}
+
+/* --- 2. Design Tokens (reusable CSS variables) --- */
+:root {
+  --color-primary: #6C25FF;       /* Purple — main brand color */
+  --color-primary-light: #e8d9ff; /* Light purple for secondary button */
+  --color-label: #6C25FF;         /* Form label color */
+  --color-text-dark: #1a1a1a;     /* Headings */
+  --color-text-gray: #888;        /* Subtext / placeholders */
+  --color-text-body: #444;        /* Body paragraphs */
+  --color-border: #ccc;           /* Input borders */
+  --color-bg-page: #fafafa;       /* Phone frame bg */
+  --color-bg-input: #ffffff;      /* Input background */
+  --radius-input: 6px;
+  --radius-button: 6px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 28px;
+}
+
+/* --- 3. The Mobile Phone Frame (375px centered) --- */
+/*
+  WHY: The design is for a 375px mobile screen.
+  On a desktop, we center it like a phone preview.
+  All pages are children of this container.
+*/
+.app-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: #ffffff;
+}
+
+.mobile-frame {
+  width: 375px;
+  height: 812px;
+  background-color: var(--color-bg-page);
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Router divs ni full height teesukovadam kosam */
+.mobile-frame > div,
+.mobile-frame > div > div {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- 4. Reusable Button Styles --- */
+.btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius-button);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #5a1ee0;
+}
+
+.btn-secondary:hover {
+  background-color: #d4b8ff;
+}
+
+.btn-disabled:hover {
+  opacity: 1;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-secondary {
+  background-color: var(--color-primary-light);
+  color: #000000;
+}
+
+.btn-disabled {
+  background-color: #c4b5d8;
+  color: #fff;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* --- 5. Reusable Form Field Styles --- */
+.form-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+/* Floating label that sits on the border-top of the input */
+.form-group label {
+  position: absolute;
+  top: -9px;
+  left: 12px;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: #6924f8;
+  background-color: #fff;
+  padding: 0 4px;
+  z-index: 1;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 12px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  font-size: var(--font-size-base);
+  color: var(--color-text-dark);
+  background-color: var(--color-bg-input);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: var(--color-primary);
+}
+
+.form-group input::placeholder {
+  color: var(--color-text-gray);
+}

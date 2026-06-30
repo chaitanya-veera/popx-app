@@ -1,0 +1,42 @@
+/* =========================================
+   WelcomePage.css
+   Screen 1: Welcome to PopX
+   ========================================= */
+
+.welcome-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Content sits at the bottom of the frame */
+  padding: 32px 24px 48px;
+  min-height: 600x;
+  background-color: rgb(255, 255, 255) ;
+}
+
+/* The text block at the bottom */
+.welcome-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.welcome-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-text-dark);
+  line-height: 1.2;
+}
+
+.welcome-subtitle {
+  font-size: 14px;
+  color: #8c8f92;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+/* Buttons stacked vertically */
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
